@@ -1,0 +1,126 @@
+module
+public import MCWDClassification.RegularPolygonalQTargetExistence
+@[expose] public section
+noncomputable section
+open Set Function Schoenflies
+open LeanEval.Topology.ClassificationOfSurfaces.Moise (PolygonalCircle)
+set_option maxHeartbeats 1600000
+namespace MCWDClassification
+
+/-- Express the SAME actually constructed target and cut carriers in
+complex coordinates and index them by the literal native finite cut set.
+The source-compatible endpoints/polygonal arc presentations are derived;
+no new target, cut or component is reselected. -/
+theorem exists_complex_indexed_regular_polygonal_q_target
+    {K G N : Set ℂ} (hK : IsCompact K) (hKc : IsConnected K)
+    (hG : IsOpen G) (hKG : K ⊆ G) (hN : N.Countable) :
+    let H := EremenkosConjecture.complexPlaneHomeomorph
+    ∃ (Ω : Set ℂ) (s : Finset (Set ℂ)) (T : Finset (Set Plane))
+      (A : T → Set ℂ) (p q : T → ℂ),
+      IsOpen Ω ∧ IsConnected Ω ∧ IsCompact (closure Ω) ∧ K ⊆ Ω ∧ closure Ω ⊆ G ∧
+      (∀ C ∈ s,TauCeti.IsJordanCurve C) ∧
+      (∀ C ∈ s,∃ J : PolygonalCircle,J.carrier = H '' C) ∧
+      (∀ C ∈ s,∀ D ∈ s,C ≠ D → Disjoint C D) ∧ frontier Ω = ⋃ C ∈ s,C ∧
+      T.card = s.card ∧ (∀ i,H '' A i = i.val) ∧
+      (∀ i,A i ⊆ closure Ω) ∧
+      (∀ i,IsPolygonal (H '' A i)) ∧
+      (∀ i,IsArcBetween (H '' A i) (H (p i)) (H (q i))) ∧
+      (∀ i,p i ≠ q i ∧ p i ∈ frontier Ω ∧ q i ∈ frontier Ω) ∧
+      (∀ i,A i \ {p i,q i} ⊆ Ω) ∧
+      (∀ i,A i ∩ frontier Ω = {p i,q i}) ∧
+      Pairwise (Disjoint on A) ∧ Disjoint (frontier Ω ∪ ⋃ i,A i) N ∧
+      (∀ x ∈ sphereComplement Ω,∃ y ∈ sphereComplement G,
+        y ∈ connectedComponentIn (sphereComplement Ω) x) ∧
+      ∃ l ∈ Ω \ ⋃ i,A i,∃ r ∈ Ω \ ⋃ i,A i,
+        connectedComponentIn (Ω \ ⋃ i,A i) l ≠ connectedComponentIn (Ω \ ⋃ i,A i) r ∧
+        connectedComponentIn (Ω \ ⋃ i,A i) '' (Ω \ ⋃ i,A i) =
+          {connectedComponentIn (Ω \ ⋃ i,A i) l,connectedComponentIn (Ω \ ⋃ i,A i) r} ∧
+        ∀ x ∈ Ω \ ⋃ i,A i,IsSimplyConnected (connectedComponentIn (Ω \ ⋃ i,A i) x) := by
+  classical
+  let H := EremenkosConjecture.complexPlaneHomeomorph
+  let e := H.symm
+  obtain ⟨V,b,T,hVo,hVc,hVk,hKV,hVG,hJb,hdb,hFb,hcard,hgeom,hpair,_hclosed,havoid,hreg,
+    l,hl,r,hr,hne,hcover,hsim⟩ := exists_regular_polygonal_q_target_in_open_complex_domain hK hKc hG hKG hN
+  let Ω := e '' V
+  obtain ⟨s,hs,hJs,hds,hFs⟩ := exists_finite_jordan_frontier_homeomorph e V b
+    (fun C hC => (hJb C hC).1) hdb hFb
+  have hcircle : ∀ C ∈ s,∃ J : PolygonalCircle,J.carrier = H '' C := by
+    intro C hC
+    rw [hs] at hC
+    obtain ⟨D,hD,rfl⟩ := Finset.mem_image.mp hC
+    have he : H '' (e '' D) = D := H.symm.symm_image_image D
+    rw [he]
+    exact (hJb D hD).2.2
+  have hchoice (i : T) : ∃ p ∈ frontier V,∃ q ∈ frontier V,p ≠ q ∧
+      IsPolygonal i.val ∧ IsArcBetween i.val p q ∧ i.val \ {p,q} ⊆ V ∧
+      i.val ∩ frontier V = {p,q} ∧ i.val ⊆ closure V := hgeom i.val i.property
+  choose pn hpn qn hqn hneq hpoly harc hinter hmeet hcl using hchoice
+  let A : T → Set ℂ := fun i => e '' i.val
+  let p : T → ℂ := fun i => e (pn i)
+  let q : T → ℂ := fun i => e (qn i)
+  have hphysical (i : T) : H '' A i = i.val := by
+    change H '' (H.symm '' i.val) = i.val
+    exact H.symm.symm_image_image i.val
+  have hAiΩ (i : T) : A i ⊆ closure Ω := by
+    change e '' i.val ⊆ closure (e '' V)
+    rw [←e.image_closure]
+    exact image_mono (hcl i)
+  have hEnds (i : T) : p i ≠ q i ∧ p i ∈ frontier Ω ∧ q i ∈ frontier Ω := by
+    refine ⟨e.injective.ne (hneq i),?_,?_⟩
+    · rw [show Ω = e '' V from rfl,←e.image_frontier]
+      exact mem_image_of_mem e (hpn i)
+    · rw [show Ω = e '' V from rfl,←e.image_frontier]
+      exact mem_image_of_mem e (hqn i)
+  have hInside (i : T) : A i \ {p i,q i} ⊆ Ω := by
+    change (e '' i.val) \ {e (pn i),e (qn i)} ⊆ e '' V
+    rw [←image_pair,←image_sdiff e.injective]
+    exact image_mono (hinter i)
+  have hMeet (i : T) : A i ∩ frontier Ω = {p i,q i} := by
+    change e '' i.val ∩ frontier (e '' V) = {e (pn i),e (qn i)}
+    rw [←e.image_frontier,←image_inter e.injective,hmeet i,image_pair]
+  have hApair : Pairwise (Disjoint on A) := by
+    intro i j hij
+    apply disjoint_left.mpr
+    rintro z ⟨x,hx,rfl⟩ ⟨y,hy,hyx⟩
+    have he : y = x := e.injective hyx
+    subst y
+    exact disjoint_left.mp (hpair i.val i.property j.val j.property
+      (fun heq => hij (Subtype.ext heq))) hx hy
+  have hAU : (⋃ i : T,A i) = e '' (⋃ P ∈ T,P) := by
+    ext z
+    constructor
+    · intro hz
+      obtain ⟨i,x,hx,rfl⟩ := mem_iUnion.mp hz
+      exact mem_image_of_mem e (mem_iUnion₂.mpr ⟨i.val,i.property,hx⟩)
+    · rintro ⟨x,hx,rfl⟩
+      obtain ⟨P,hP,hxP⟩ := mem_iUnion₂.mp hx
+      exact mem_iUnion.mpr ⟨⟨P,hP⟩,mem_image_of_mem e hxP⟩
+  have hNet : frontier Ω ∪ ⋃ i : T,A i = e '' (frontier V ∪ ⋃ P ∈ T,P) := by
+    rw [image_union,e.image_frontier,←hAU]
+  have hAvoid : Disjoint (frontier Ω ∪ ⋃ i : T,A i) N := by
+    rw [hNet]
+    exact havoid
+  have hRem : e '' (V \ ⋃ P ∈ T,P) = Ω \ ⋃ i : T,A i := by
+    rw [image_sdiff e.injective,←hAU]
+  have htop := homeomorph_transport_two_simply_connected_components e hl hr hne hcover hsim
+  rw [hRem] at htop
+  have hΩk : IsCompact (closure Ω) := by
+    rw [show Ω = e '' V from rfl,←e.image_closure]
+    exact hVk.image e.continuous
+  have hcards : T.card = s.card := by
+    rw [hs,Finset.card_image_of_injOn e.injective.image_injective.injOn]
+    exact hcard
+  refine ⟨Ω,s,T,A,p,q,e.isOpenMap _ hVo,hVc.image e e.continuous.continuousOn,hΩk,hKV,hVG,
+    hJs,hcircle,hds,hFs,hcards,hphysical,hAiΩ,?_,?_,hEnds,hInside,hMeet,hApair,hAvoid,hreg,?_⟩
+  · intro i
+    rw [hphysical]
+    exact hpoly i
+  · intro i
+    change IsArcBetween (H '' A i) (H (H.symm (pn i))) (H (H.symm (qn i)))
+    rw [hphysical,H.apply_symm_apply,H.apply_symm_apply]
+    exact harc i
+  · exact ⟨e l,htop.1,e r,htop.2.1,htop.2.2⟩
+
+end MCWDClassification
+
+

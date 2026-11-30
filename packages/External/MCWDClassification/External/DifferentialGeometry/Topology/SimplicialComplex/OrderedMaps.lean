@@ -1,0 +1,47 @@
+/-
+Pinned planar-Euler reuse: qinz1yang/differential-geometry at bafefb7ce5ce7e40417641d67e6e95727b7bba1f.
+Original path: DifferentialGeometry/Topology/SimplicialComplex/OrderedMaps.lean. Original authorship and Apache-2.0 licence retained.
+Local adaptation: module/public exposure, local import prefix and Lean compatibility.
+No mathematical theorem statement is intentionally changed. See audit/references/PlanarEulerPortProvenance_2026-11-07.json.
+-/
+module
+public import MCWDClassification.External.DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+
+set_option autoImplicit false
+noncomputable section
+open CategoryTheory Simplicial
+namespace DifferentialGeometry.Topology.SimplicialComplex
+universe u
+variable {ι : Type u} [LinearOrder ι] {K L Q : PreAbstractSimplicialComplex ι}
+
+
+theorem orderedNerveSubcomplex_mono (h : K ≤ L) : orderedNerveSubcomplex K ≤ orderedNerveSubcomplex L :=
+  fun _ _ hx => h hx
+
+
+def orderedInclusion (h : K ≤ L) : orderedSimplicialSet K ⟶ orderedSimplicialSet L :=
+  SSet.Subcomplex.homOfLE (orderedNerveSubcomplex_mono h)
+
+
+@[simp]
+theorem orderedInclusion_app_val (h : K ≤ L) (n : SimplexCategoryᵒᵖ)
+    (s : (orderedSimplicialSet K).obj n) :
+    ((orderedInclusion h).app n s).val = s.val := rfl
+
+
+instance mono_orderedInclusion (h : K ≤ L) : Mono (orderedInclusion h) :=
+  inferInstanceAs (Mono (SSet.Subcomplex.homOfLE (orderedNerveSubcomplex_mono h)))
+
+
+@[simp]
+theorem orderedInclusion_comp (h : K ≤ L) (h' : L ≤ Q) :
+    orderedInclusion h ≫ orderedInclusion h' = orderedInclusion (h.trans h') := rfl
+
+
+@[simp]
+theorem orderedInclusion_refl : orderedInclusion (le_rfl : K ≤ K) = 𝟙 (orderedSimplicialSet K) := rfl
+
+end DifferentialGeometry.Topology.SimplicialComplex

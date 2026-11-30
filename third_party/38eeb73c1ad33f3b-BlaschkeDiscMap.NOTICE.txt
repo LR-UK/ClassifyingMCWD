@@ -1,0 +1,5 @@
+Compatibility adaptation of FunctionTheory.Conformal.BlaschkeDiscMap.
+Original exact source SHA256: e387417b21bfead00f4cf8f77c2e44977547e89498f1c38b9b2b04fc1b86fd91
+Original source and its module licence mapping are preserved in the portable lock/failure archive.
+Only the proof of blaschkeFactor_eq_unitDiscMoebius changes: it uses Tau Ceti coe_unitDiscMoebius.
+All theorem statements, definitions, imports and line counts are unchanged. No sibling project was edited.

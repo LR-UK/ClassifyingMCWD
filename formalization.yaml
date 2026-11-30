@@ -1,0 +1,323 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Classifying multiply connected wandering domains",
+    "description": "A Lean formalisation of the paper “Classifying multiply connected wandering domains” by Gustavo Rodrigues Ferreira and Lasse Rempe, an updated version of arXiv:2405.12165v2 (included with the project for information). 
+    The paper classifies the internal dynamics of wandering Fatou components of meromorphic functions through hyperbolic distances, derivative norms and injectivity radii. It distinguishes essentially thick and essentially thin behaviour, constructs harmonic contracting and eventually isometric singular foliations in the thin case, and relates the classification to eventual connectivity. It also constructs a meromorphic wandering domain that is locally eventually isometric but not globally eventually isometric. Supporting results treat non-autonomous systems of holomorphic maps between hyperbolic Riemann surfaces, harmonic functions, ends and harmonic measure.
+    The Palomar challenge contains formal versions of the six numbered results in the introduction and the lettered Theorem A, which is quoted from another paper but proved in the formalisation as a consequence of the more general results in the paper. 
+    All remaining numbered statements from the paper are also contained in the formalisation, but are not part of the Palomar challenge.",
+    "authors": [
+      {
+        "name": "Lasse Rempe",
+        "orcid": "0000-0001-8032-8580"
+      }
+    ],
+    "responsible_maintainers": [
+      {
+        "name": "Lasse Rempe",
+        "orcid": "0000-0001-8032-8580"
+      }
+    ],
+    "license": "Apache-2.0"
+  },
+  "sources": [
+    {
+      "title": "Classifying multiply connected wandering domains",
+      "authors": [
+        "Gustavo Rodrigues Ferreira",
+        "Lasse Rempe"
+      ],
+      "type": "paper",
+      "relationship": "formalizes",
+      "note": "Final revised manuscript supplied by the authors; not a byte-identical copy of arXiv v2. Exact supplied PDF SHA-256: 99b56a660d87b9dbd8979542518cb955512e60899df21102fd292241933d35ac. Update to arXiv is intended after Palomar submission, to include the final link to the formalisation.",
+      "id": "https://arxiv.org/abs/2405.12165v2",
+      "location": "source/MCWD.pdf"
+    },
+    {
+      "title": "Periodic Fatou Components of Meromorphic Functions",
+      "authors": [
+        "A. Bolsch"
+      ],
+      "id": "https://doi.org/10.1112/S0024609399005950",
+      "type": "paper",
+      "relationship": "adapts",
+      "location": "Bull. London Math. Soc. 31 (1999), 543–555; Theorem 3",
+      "note": "Connectivity consequences used in the meromorphic classification. The formalisation uses planar Riemann–Hurwitz for the proper case and the required connectivity consequence in the nonproper case; this entry does not claim formalisation of the entire paper or its full infinite-valence statement."
+    },
+    {
+      "title": "Classifying simply connected wandering domains",
+      "authors": [
+        "Anna Miriam Benini",
+        "Vasiliki Evdoridou",
+        "Núria Fagella",
+        "Philip J. Rippon",
+        "Gwyneth M. Stallard"
+      ],
+      "id": "https://arxiv.org/abs/1910.04802",
+      "type": "paper",
+      "relationship": "independently-proves",
+      "location": "Math. Ann. 383 (2022), 1127–1178; Theorem A",
+      "note": "Selected classification results are obtained through the present development; the source paper as a whole is not formalised."
+    },
+    {
+      "title": "Wandering dynamics of transcendental functions",
+      "authors": [
+        "Vasiliki Evdoridou",
+        "David Martí-Pete",
+        "Lasse Rempe"
+      ],
+      "id": "https://arxiv.org/abs/2602.09952",
+      "type": "paper",
+      "relationship": "adapts",
+      "location": "Realisation result restated as Theorem 2.1 of the supplied manuscript",
+      "note": "Used to realise the meromorphic example, with the existing WanderingDynamics development."
+    },
+    {
+      "title": "Multiply connected wandering domains of meromorphic functions: Internal dynamics and connectivity",
+      "authors": [
+        "Gustavo Rodrigues Ferreira"
+      ],
+      "id": "https://doi.org/10.1112/jlms.12613",
+      "type": "paper",
+      "relationship": "background",
+      "location": "J. London Math. Soc. 106 (2022), 1897–1919; Theorem 1.1",
+      "note": "Cited in the manuscript for finite eventual connectivity. The implementation also uses the recorded Bolsch and planar Riemann–Hurwitz proof route; no claim to formalise this whole source is made."
+    },
+    {
+      "title": "Lectures on hyperbolic geometry",
+      "authors": [
+        "Riccardo Benedetti",
+        "Carlo Petronio"
+      ],
+      "id": "https://doi.org/10.1007/978-3-642-58158-8",
+      "type": "book",
+      "relationship": "background",
+      "location": "Springer, 1992; Appendix E",
+      "note": "Geometric convergence and compactness of closed subgroups; only the ingredients required by the manuscript are in scope."
+    },
+    {
+      "title": "Schwarz–Pick type inequalities",
+      "authors": [
+        "Farit G. Avkhadiev",
+        "Karl-Joachim Wirths"
+      ],
+      "type": "book",
+      "relationship": "background",
+      "location": "Birkhäuser, 2009; Theorem 3.17",
+      "note": "Round-annulus comparison used in the logarithmic limit argument of Proposition 5.2."
+    },
+    {
+      "title": "A note on forward iteration of inner functions",
+      "authors": [
+        "Gustavo Rodrigues Ferreira"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "Bull. London Math. Soc. 55 (2023), 1143–1153; Theorem 1.1",
+      "note": "Inner-function limit ingredient in the harmonic-measure argument."
+    },
+    {
+      "title": "Potential theory in modern function theory",
+      "authors": [
+        "Masatsugu Tsuji"
+      ],
+      "type": "book",
+      "relationship": "background",
+      "location": "Second edition, Chelsea, 1975",
+      "note": "Positive boundary, Green functions and boundary-limit results used in Section 5."
+    },
+    {
+      "title": "The dynamics of inner functions",
+      "authors": [
+        "Claus I. Doering",
+        "Ricardo Mañé"
+      ],
+      "type": "book",
+      "relationship": "background",
+      "location": "Ensaios Matemáticos 3, Sociedade Brasileira de Matemática, 1991",
+      "note": "Loewner harmonic-measure identity used in Section 5."
+    },
+    {
+      "title": "Hyperbolic manifolds and Kleinian groups",
+      "authors": [
+        "Katsuhiko Matsuzaki",
+        "Masahiko Taniguchi"
+      ],
+      "type": "book",
+      "relationship": "background",
+      "location": "Oxford University Press, 1998",
+      "note": "Reference for geometric limits in the manuscript. The implementation uses the recorded direct disc-Möbius route; this entry does not claim formalisation of the book."
+    },
+    {
+      "title": "Cascades in the dynamics of measured foliations",
+      "authors": [
+        "Curtis T. McMullen"
+      ],
+      "id": "https://doi.org/10.24033/asens.2237",
+      "type": "paper",
+      "relationship": "background",
+      "location": "Ann. Sci. Éc. Norm. Supér. (4) 48 (2015), no. 1, 1–39; Section 3",
+      "note": "Reference for harmonic-foliation terminology during the author's revised exposition. The author's singular-leaf grouping convention is stated separately. This entry does not claim formalisation of McMullen's paper."
+    }
+  ],
+  "status": {
+    "scope": "Seven introduction results are selected for the intended Palomar entry. Thirty further result statements are retained in section companions. Solution.lean contains the seven introduction proofs; MCWDClassification.Readable.SectionSolutions contains the thirty other proved interfaces.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "note": "The current source passed Lean compilation of the seven introduction proofs, the thirty separate section-result proofs and all statement companions. Independent elaboration checked 37 result types, 65 definition bodies, 108 axiom reports and the general displayed/native path-length equality. Actual Comparator accepted seven theorem and 45 definition targets with Lean and NanoDa; independent con-ron replay accepted the solution export. Only propext, Classical.choice and Quot.sound occurred. These local incremental-build and isolated-export checks do not certify the complete registry fresh-build workflow or its 19,800-second execution budget. Source fingerprint: 895082c0a56e41323f17d772c0e1833edd2c101ac3298f809e7b7a803f9265fa. See docs/VERIFICATION_LOCAL.md and its machine-readable record."
+  },
+  "fidelity": {
+    "divergences": "See docs/PROOF_ROUTES.md for the alternate routes used for Theorem A, connectivity via Bolsch and planar Riemann–Hurwitz, the specific Möbius-group ingredients and the Poisson proof of the harmonic-measure identity. The formal statements use the manuscript conventions documented in docs/STATEMENT_NOTES.md. The unnumbered harmonicity/conformal-even-prong equivalence is not separately formalised and is not required by the numbered results."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Lasse Rempe reviewed the introduction statements against the manuscript through several revisions. Claude Opus 5.5 independently compared all 37 result statements, their definitions and documentation with the manuscript, and checked the nonproper Bolsch specialisation against its source. On 30 November 2026 Claude additionally reviewed the complete candidate source: statement fidelity, an admission/axiom scan of all shipped modules, spot checks of proof routes, metadata and attribution. Claude did not compile, run or kernel-check Lean code and did not review all proofs. GPT-6.2 Astra performed additional statement, proof-route and manuscript reading reviews. Mathematical decisions and manuscript corrections were made by the authors. Verification evidence and remaining checks are described separately in docs/VERIFICATION_LOCAL.md."
+  },
+  "related_formalizations": [
+    {
+      "id": "https://github.com/micah541/kaczynski-mathematical-works",
+      "relationship": "adapts",
+      "note": "Two harmonic-analysis modules at f1836ae5f3cafb467a3553fe0848f2494ba1978a supply Poisson representation and almost-everywhere radial limits used in Section 5. Original Apache-2.0 attribution and the source licence are retained."
+    },
+    {
+      "id": "https://github.com/leanprover-community/mathlib4",
+      "relationship": "builds-on",
+      "note": "Pinned revision and toolchain are recorded in lake-manifest.json and portable-lock.json."
+    },
+    {
+      "id": "https://github.com/TauCetiProject/TauCeti",
+      "relationship": "adapts",
+      "note": "Selected modules with retained attribution; source pins and copied-file hashes are recorded in the provenance inventory."
+    },
+    {
+      "id": "https://github.com/will1491/RiemannDynamics",
+      "relationship": "builds-on",
+      "note": "Uniformisation, disc geometry, potential theory and other analytic infrastructure; retained source notices and exact copied-file hashes identify the snapshot."
+    },
+    {
+      "id": "https://palomar-registry.org/entry?id=PALOMAR-2026-09-25-000001&version=1",
+      "relationship": "builds-on",
+      "note": "Hyperbolic geometry, covering surfaces, Fatou components and meromorphic dynamics."
+    },
+    {
+      "id": "local-project:WanderingDynamics",
+      "relationship": "builds-on",
+      "note": "Realisation of prescribed wandering dynamics."
+    },
+    {
+      "id": "local-project:FunctionTheory",
+      "relationship": "builds-on",
+      "note": "Complex analysis, harmonic and conformal geometry; includes attributed Ray and Tau Ceti adaptations."
+    },
+    {
+      "id": "local-project:ComplexApproximation",
+      "relationship": "builds-on",
+      "note": "Approximation infrastructure."
+    },
+    {
+      "id": "local-project:ComplexDynamics",
+      "relationship": "builds-on",
+      "note": "Normal-family and Fatou–Julia foundations."
+    },
+    {
+      "id": "local-project:EremenkosConjecture",
+      "relationship": "builds-on",
+      "note": "Surface and complex-dynamics infrastructure, including attributed Schoenflies sources."
+    },
+    {
+      "id": "https://github.com/girving/ray",
+      "relationship": "adapts",
+      "note": "Sphere-atlas material reused through FunctionTheory; original credits and source pins are retained in THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "id": "https://github.com/qinz1yang/differential-geometry",
+      "relationship": "adapts",
+      "note": "Selected topology, homology, compact-surface and attachment sources pinned at bafefb7ce5ce7e40417641d67e6e95727b7bba1f for the genus-zero proper-map argument. Original attribution and Apache-2.0 licence are retained; no claim is made to formalise the whole upstream project."
+    },
+    {
+      "id": "https://github.com/mccorvie/classification-of-surfaces",
+      "relationship": "adapts",
+      "note": "Selected Moise triangulation import closure at e3c7230fe78d7b056a415d9ecae6f77887046b32, with source attribution and Apache-2.0 retained. Local import/exposure and Lean-compatibility adaptations are recorded; the upstream project as a whole is not certified."
+    }
+  ],
+  "classification": {
+    "arxiv": [
+      "math.DS",
+      "math.CV"
+    ],
+    "msc2020": [
+      "37F10",
+      "30D05",
+      "30F45"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "manual",
+        "prompting_notes": "The paper was initially written without generative AI. The authors supplied the mathematics and manuscript revisions; Lasse Rempe directed and reviewed the formalisation, its statements and the editorial queries."
+      },
+      {
+        "method": "agent",
+        "models": [
+          "gpt-6.1-sol",
+          "gpt-6-astra"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Lean 4, Lake, Mathlib, reused formalisation libraries, local source and dependency searches, builds, declaration/axiom audits and editorial comparison scripts. Exact toolchain and dependency revisions are pinned in the repository.",
+        "prompting_notes": "AI translated the supplied mathematics into Lean, implemented and checked proofs and interfaces, and performed a purely editorial review. Potential mathematical gaps or mistakes were referred to the authors without proposing mathematical fixes or counterexamples. The authors controlled changes to mathematical statements and proofs."
+      },
+      {
+        "method": "agent",
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "framework": "Claude (Anthropic)",
+        "tool_setup": "Statement-reading reviews of the 13, 16, 19 and 21 November 2026 packets by Claude Opus 5.5 (claude-opus-5-5, via the Claude app). Claude compared the Lean statement files and their non-Mathlib definition inputs with the supplied manuscript PDFs, packet documentation and (19 November) Bolsch's paper, using text extraction and file diffs between packet versions. The earlier packets did not include Solution or the proof library. On 30 November 2026 Claude additionally reviewed the complete candidate source: statement fidelity, an admission/axiom scan of all shipped modules, spot checks of proof routes, metadata and attribution. Claude did not compile, run or kernel-check any Lean code and did not review all proofs.",
+        "prompting_notes": "Reported differences in hypotheses, quantifiers, conclusions and conventions between the formal statements and the paper, and documentation inconsistencies, for the authors' decision. Instructed not to propose mathematical corrections."
+      },
+      {
+        "method": "agent",
+        "models": [
+          "gpt-6.2-astra"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Vector-figure preparation using numerical plotting and LaTeX label overlays. The agent used the author's prescribed strip, rational-map, sine-preimage and annular model, consulted Ferreira's published construction, and checked the rendered figure and coordinate residuals. This entry does not attribute Lean proof implementation or verification to that figure role.",
+        "prompting_notes": "The author specified and reviewed the mathematical model and drawing changes, approved the final cusped-onion figure and wrote the caption. No global meromorphic realisation theorem is certified by the drawing."
+      },
+      {
+        "method": "agent",
+        "models": [
+          "gpt-6.2-astra"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Reading review of the 19 November 2026 manuscript source (update18), covering all seven sections and comparing the preceding source revision. The review checked editorial points and recorded mathematical interpretation questions for the author. This reading review did not run Lean or certify the later topological-foliation interfaces.",
+        "prompting_notes": "Review the human-authored manuscript within the agreed editorial scope. Report unsupported statements or ambiguities for the authors without proposing mathematical fixes or counterexamples. Preserve previous review records."
+      },
+      {
+        "method": "agent",
+        "models": [
+          "gpt-6.2-astra"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Focused source-reading review on 19 November 2026 of the common-neighbourhood, real-harmonic-function foliation definitions, their construction adapters and numbered proof clients, with comparison against the previous 3,057-module inventory and the author's supplied clarification. The reviewer read the relevant proof sources and documentation, but did not compile Lean, recheck every transitive proof or run protected verification.",
+        "prompting_notes": "Check fidelity to the author's common-neighbourhood harmonicity definition and preservation of broad topological uniqueness and existing proof routes. Report unsupported steps or source/documentation inconsistencies without mathematical fixes or counterexamples."
+      },
+      {
+        "method": "agent",
+        "models": [
+          "gpt-6.2-astra"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Read-only source and dependency review on 20 November 2026 of the canonical forward-domain interface, older proof predicates and actual import-artifact mapping. The review identified a public modulus duplication and stale unused baseline wrappers. The reviewer did not compile Lean or run protected verification.",
+        "prompting_notes": "Review statement and proof-route fidelity and distinguish necessary intrinsic or upstream representations from obsolete duplicate definitions. Report unsupported mathematics without inventing fixes or counterexamples."
+      }
+    ],
+    "notes": "OpenAI Codex assisted with Lean auto-formalisation and a purely editorial review. AI assistance is recorded separately from human authorship. The recorded Codex models are GPT-6.1 Sol, GPT-6 Astra and GPT-6.2 Astra, with distinct implementation, editorial-review and figure roles described in the entries above. Per-turn model histories and total usage costs were not recorded. Reused proofs retain their original authorship and attribution. Claude Opus 5.5 provided the 13, 16, 19 and 21 November 2026 independent statement-reading reviews; the maintainer supplied the attribution for these reviews. The 30 November 2026 review additionally included the complete source, an admission/axiom scan and proof-route spot checks. Claude's contribution is separate from implementation, compilation and kernel checking, and did not constitute review of all proofs. GPT-6.2 Astra also prepared the author-prescribed vector illustration through Codex; that distinct figure role is recorded separately from proof implementation. GPT-6.2 Astra also supplied the 19 November manuscript reading review, whose scope and limits are recorded separately. The additional local-model vector figure was also generated through Codex to the author's square/power-model specification, with an editable LaTeX label layer; no further model-version attribution is inferred for that separate drawing. GPT-6.2 Astra also provided the separately scoped source-reading review of the common-neighbourhood harmonicity revision."
+  }
+}

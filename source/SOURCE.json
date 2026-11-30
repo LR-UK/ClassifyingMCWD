@@ -1,0 +1,13 @@
+{
+  "title": "Classifying multiply connected wandering domains",
+  "authors": [
+    "Gustavo Rodrigues Ferreira",
+    "Lasse Rempe"
+  ],
+  "file": "source/MCWD.pdf",
+  "sha256": "99b56a660d87b9dbd8979542518cb955512e60899df21102fd292241933d35ac",
+  "bytes": 945919,
+  "pages": 36,
+  "note": "The final revised manuscript, supplied without revision colouring, is preserved byte-for-byte as the single source PDF. All items from the manuscript review are resolved. The formalisation and manuscript use the same common-cutoff and harmonic-foliation conventions. Source-paper authorship is separate from formalisation authorship; the code licence does not relicense the manuscript. Verification status is recorded in docs/VERIFICATION_LOCAL.md.",
+  "received_date": "2026-11-30"
+}

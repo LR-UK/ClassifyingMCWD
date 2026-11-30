@@ -1,0 +1,162 @@
+{
+  "date": "2026-11-30",
+  "kind": "local-incremental-build-and-isolated-export-comparison",
+  "official_registry_verification": false,
+  "fresh_profile_timing_certificate": false,
+  "proof_source_fingerprint": "895082c0a56e41323f17d772c0e1833edd2c101ac3298f809e7b7a803f9265fa",
+  "tested_source_fingerprint": "03b7c4121f72d153daee79a8313768762f285c5d86533be8b5db1ae51baff5b6",
+  "documentation_only_reconciliation": [
+    {
+      "path": "StatementSections/External.lean",
+      "tested_sha256": "2a5e49b4ce1abe90145a27f81509bba22dbdd3756c72e9a2853ec4f779f3a0ad",
+      "packaged_sha256": "7ded09b4b97c80e291f6a66d71b2c6bcc84c2654bb5bce19f4f13381e6f139d4",
+      "change": "statement-only module documentation points to SectionSolutions",
+      "noncomment_source_unchanged": true
+    },
+    {
+      "path": "StatementSections/Section02.lean",
+      "tested_sha256": "954b4f05ed71b06314af0090a2f1f36c270ea1776cbe7b4d52586e3fd65355a8",
+      "packaged_sha256": "fd85c11f37afc8611beb01100077686e2f8ea9ef22f41d048efbd06c16f822db",
+      "change": "statement-only module documentation points to SectionSolutions",
+      "noncomment_source_unchanged": true
+    },
+    {
+      "path": "StatementSections/Section03.lean",
+      "tested_sha256": "797d381bb8ee48559c1b497aa9012ee1b46a4ed313027ac72736feb883f3bd8b",
+      "packaged_sha256": "fe618479f12bbf6a5977afbf36d9d29dd49a3e0f24af53000c4bc63dadcd47cf",
+      "change": "statement-only module documentation points to SectionSolutions",
+      "noncomment_source_unchanged": true
+    },
+    {
+      "path": "StatementSections/Section04.lean",
+      "tested_sha256": "33f05ef89b29f50b3c2c50eb3a1566c59f1771fedf1ffa5efc46fdd35c16f3ee",
+      "packaged_sha256": "8b29f39fdec4ee36b7b800f21754401574f66e87b67a02197828ac6a7407271e",
+      "change": "statement-only module documentation points to SectionSolutions",
+      "noncomment_source_unchanged": true
+    },
+    {
+      "path": "StatementSections/Section05.lean",
+      "tested_sha256": "5bbfe523be308e0c522f2d3e86e7f51d639d2085df13dd49bf73f490303a367a",
+      "packaged_sha256": "766fd1b48baf6579fd08264723929b6ecaf633a15b0f2c48c4d0c5e4c4490ac0",
+      "change": "statement-only module documentation points to SectionSolutions",
+      "noncomment_source_unchanged": true
+    },
+    {
+      "path": "StatementSections/Section06.lean",
+      "tested_sha256": "599f83ec7115dfc08f6943847d9056c0636976fa0857d9385c17c3ac6e4c397d",
+      "packaged_sha256": "4e9a79ff3128644fafa563aa33c6d3a3c71d148dbca36ce982ffe7baddbef79b",
+      "change": "statement-only module documentation points to SectionSolutions",
+      "noncomment_source_unchanged": true
+    },
+    {
+      "path": "StatementSections/Section07.lean",
+      "tested_sha256": "6c85eed51e3b43034b146c8e49eaa861d40ccbd6a5a223fc3177542626c1d11c",
+      "packaged_sha256": "4c4caca689050e0a6573006f1ed894333daf7c4be68347eb115bb61c7e9760ed",
+      "change": "statement-only module documentation points to SectionSolutions",
+      "noncomment_source_unchanged": true
+    }
+  ],
+  "fingerprint_method": "SHA-256 of sorted compact JSON mapping every shipped Lean source and the toolchain, Lake configuration, dependency manifest and Comparator configuration to its SHA-256",
+  "harness_commit": "14aa8d6b3c2f14a8540605e37144560b9a00e7e7",
+  "theorem_types_checked": 37,
+  "definition_bodies_checked": 65,
+  "axiom_reports_checked": 108,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "general_length_binding_checked": true,
+  "compared_introduction_theorems": 7,
+  "compared_definitions": 45,
+  "comparison_and_kernel_results": [
+    {
+      "name": "controls",
+      "status": "pass"
+    },
+    {
+      "name": "challenge-protected-export",
+      "status": "pass",
+      "bytes": 154851222,
+      "sha256": "2adbd2d153c8cf2c8b0626490fe632062068835695a17969ebc05475b5293073"
+    },
+    {
+      "name": "solution-protected-export",
+      "status": "pass",
+      "bytes": 1163749423,
+      "sha256": "a71e40090be1654f68f28b2a6b03f5db44eec26848b4f969921a86324b07b7c7"
+    },
+    {
+      "name": "comparator-lean-nanoda",
+      "status": "pass",
+      "theorems": 7,
+      "definitions": 45
+    },
+    {
+      "name": "con-ron",
+      "status": "accepted",
+      "exit_code": 0
+    }
+  ],
+  "standard_linter_checks": [
+    {
+      "name": "linter-0",
+      "file": "Challenge.lean",
+      "exit_code": 0,
+      "log_sha256": "654bfc7ee9066dbf9b49fb9337893f7d785f64658923665c10c0b931fe7d3ace",
+      "warnings": [
+        "Challenge.lean:122:8: warning: declaration uses `sorry`",
+        "Challenge.lean:205:8: warning: declaration uses `sorry`",
+        "Challenge.lean:325:8: warning: declaration uses `sorry`",
+        "Challenge.lean:349:8: warning: declaration uses `sorry`",
+        "Challenge.lean:480:8: warning: declaration uses `sorry`",
+        "Challenge.lean:511:8: warning: declaration uses `sorry`",
+        "Challenge.lean:548:8: warning: declaration uses `sorry`"
+      ]
+    },
+    {
+      "name": "linter-1",
+      "file": "DefinitionSections/Section01.lean",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": []
+    },
+    {
+      "name": "linter-2",
+      "file": "DefinitionSections/SurfaceConformalModels.lean",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": []
+    },
+    {
+      "name": "linter-3",
+      "file": "Solution.lean",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": []
+    },
+    {
+      "name": "linter-4",
+      "file": "packages/Interface/Readable/MCWDClassification/Readable/SectionSolutions.lean",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": []
+    },
+    {
+      "name": "linter-5",
+      "file": "packages/Interface/Readable/MCWDClassification/Readable/PlaneModulusEquivalence.lean",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": []
+    },
+    {
+      "name": "linter-6",
+      "file": "packages/Interface/Readable/MCWDClassification/Readable/PlaneSetCompatibility.lean",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": []
+    }
+  ],
+  "changed_module_header_checks": 33,
+  "affected_modules_rebuilt": 41
+}
